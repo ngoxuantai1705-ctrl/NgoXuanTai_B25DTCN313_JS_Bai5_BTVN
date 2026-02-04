@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let booksId = [];
+let booksName = [];
+let bookStatus = [];
+
+let n = prompt("Co bao nhieu cuon sach can kiem tra tinh trang hom nay?");
+
+for (let i = 0; i < n; i++) {
+  let id = "";
+  while (id === "") {
+    id = prompt("Nhap ma sach thu " + (i + 1) + ":");
+  }
+
+  let name = "";
+  while (name === "") {
+    name = prompt("Nhap ten sach thu " + (i + 1) + ":");
+  }
+
+  let statusChoice = prompt(
+    "Nhap tinh trang (1-Hong nhe, 2-Hong nang, 3-Can sua gap):"
+  );
+
+  let status = "";
+  if (statusChoice == 1) status = "Hong nhe";
+  if (statusChoice == 2) status = "Hong nang";
+  if (statusChoice == 3) status = "Can sua gap";
+
+  booksId.push(id);
+  booksName.push(name);
+  bookStatus.push(status);
+}
+
+console.log("Danh sach ban dau:");
+for (let i = 0; i < booksId.length; i++) {
+  console.log((i + 1) + ". " + booksId[i] + " - " + booksName[i] + " - " + bookStatus[i]);
+}
+
+let running = true;
+
+while (running) {
+  let choice = prompt(
+    "Chon chuc nang:\n1: Sua tinh trang\n2: Loai bo sach\n0: Ket thuc"
+  );
+
+  if (choice == 1) {
+    let editId = prompt("Nhap ma sach can sua:");
+    let found = -1;
+
+    for (let i = 0; i < booksId.length; i++) {
+      if (booksId[i] === editId) {
+        found = i;
+        break;
+      }
+    }
+
+    if (found != -1) {
+      let newStatusChoice = prompt(
+        "Chon tinh trang moi:\n1-Hong nhe\n2-Hong nang\n3-Can sua gap\n4-Da sua xong\n5-Loai bo"
+      );
+
+      if (newStatusChoice == 1) bookStatus[found] = "Hong nhe";
+      if (newStatusChoice == 2) bookStatus[found] = "Hong nang";
+      if (newStatusChoice == 3) bookStatus[found] = "Can sua gap";
+      if (newStatusChoice == 4) bookStatus[found] = "Da sua xong";
+      if (newStatusChoice == 5) bookStatus[found] = "Loai bo";
+    }
+
+    console.log("Danh sach hien tai:");
+    for (let i = 0; i < booksId.length; i++) {
+      console.log((i + 1) + ". " + booksId[i] + " - " + booksName[i] + " - " + bookStatus[i]);
+    }
+  }
+
+  if (choice == 2) {
+    let deleteId = prompt("Nhap ma sach can xoa:");
+    let index = -1;
+
+    for (let i = 0; i < booksId.length; i++) {
+      if (booksId[i] === deleteId) {
+        index = i;
+        break;
+      }
+    }
+
+    if (index != -1) {
+      booksId.splice(index, 1);
+      booksName.splice(index, 1);
+      bookStatus.splice(index, 1);
+    }
+
+    console.log("Danh sach hien tai:");
+    for (let i = 0; i < booksId.length; i++) {
+      console.log((i + 1) + ". " + booksId[i] + " - " + booksName[i] + " - " + bookStatus[i]);
+    }
+  }
+
+  if (choice == 0) {
+    running = false;
+  }
+}
+
+let repairedCount = 0;
+let removedCount = 0;
+
+for (let i = 0; i < bookStatus.length; i++) {
+  if (bookStatus[i] === "Da sua xong") repairedCount++;
+  if (bookStatus[i] === "Loai bo") removedCount++;
+}
+
+console.log("Bao cao cuoi ngay:");
+console.log("Tong so sach con lai: " + booksId.length);
+console.log("So sach da sua xong: " + repairedCount);
+console.log("So sach loai bo: " + removedCount);
+
+console.log("Danh sach sach con lai:");
+for (let i = 0; i < booksId.length; i++) {
+  console.log((i + 1) + ". " + booksId[i] + " - " + booksName[i] + " - " + bookStatus[i]);
+}
+
+    </script>
+</body>
+</html>

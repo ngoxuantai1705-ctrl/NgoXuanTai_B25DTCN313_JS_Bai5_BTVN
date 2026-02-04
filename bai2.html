@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        let lateBooks = [];
+    
+    let n = prompt("Hom nay co bao nhieu cuon sach bi tra muon?");
+    
+    for (let i = 0; i < n; i++) {
+      let name = prompt("Nhap ten cuon sach bi tra muon thu " + (i + 1) + ":");
+      lateBooks.push(name);
+    }
+    
+    console.log("Tong so sach bi tra muon: " + lateBooks.length);
+    console.log("Danh sach sach bi tra muon:");
+    
+    for (let i = 0; i < lateBooks.length; i++) {
+      console.log((i + 1) + ". " + lateBooks[i]);
+    }
+    
+    let count = 0;
+    
+    for (let i = 0; i < lateBooks.length; i++) {
+      if (lateBooks[i].length > 20) {
+        count++;
+      }
+    }
+    
+    console.log("So luong sach co ten dai hon 20 ky tu: " + count);
+    </script>
+
+</body>
+</html>

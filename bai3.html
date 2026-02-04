@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        let booksId = [];
+    let booksName = [];
+    let inventoryQuantity = [];
+    
+    let n = prompt("Co bao nhieu loai sach can kiem tra bo sung hom nay?");
+    
+    for (let i = 0; i < n; i++) {
+      let id = "";
+      while (id === "") {
+        id = prompt("Nhap ma sach thu " + (i + 1) + ":");
+      }
+    
+      let name = "";
+      while (name === "") {
+        name = prompt("Nhap ten sach thu " + (i + 1) + ":");
+      }
+    
+      let quantity = prompt("Nhap so luong ton kho hien tai:");
+    
+      booksId.push(id);
+      booksName.push(name);
+      inventoryQuantity.push(quantity);
+    }
+    
+    console.log("Tong so loai sach dang kiem tra: " + booksId.length);
+    
+    let lowStockCount = 0;
+    for (let i = 0; i < inventoryQuantity.length; i++) {
+      if (inventoryQuantity[i] <= 5) {
+        lowStockCount++;
+      }
+    }
+    console.log("So luong sach co ton kho <= 5: " + lowStockCount);
+    
+    console.log("Ma sach da het hang:");
+    for (let i = 0; i < inventoryQuantity.length; i++) {
+      if (inventoryQuantity[i] == 0) {
+        console.log(booksId[i]);
+      }
+    }
+    
+    console.log("Danh sach chi tiet:");
+    for (let i = 0; i < booksId.length; i++) {
+      console.log(
+        (i + 1) + ". " +
+        booksId[i] + " - " +
+        booksName[i] + " - Ton kho: " +
+        inventoryQuantity[i]
+      );
+    }
+    </script>
+
+</body>
+</html>
